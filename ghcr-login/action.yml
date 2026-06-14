@@ -1,0 +1,12 @@
+name: ghcr login
+description: Authenticate the runner to ghcr.io with the workflow GITHUB_TOKEN so image pulls use the higher authenticated rate limit (no PAT/secret required).
+
+runs:
+  using: composite
+  steps:
+    - name: Log in to GitHub Container Registry
+      shell: bash
+      env:
+        GHCR_TOKEN: ${{ github.token }}
+        GHCR_USER: ${{ github.actor }}
+      run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
